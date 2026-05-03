@@ -8,89 +8,268 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 32px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(10, 10, 15, 0.8);
-  backdrop-filter: blur(12px);
-  position: sticky;
+  padding: 24px 48px;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(16px);
+  position: fixed;
+  width: 100%;
   top: 0;
-  z-index: 10;
+  z-index: 100;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 17px;
+  gap: 12px;
+  font-family: var(--serif);
+  font-size: 24px;
   font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 80px 24px 48px;
-  gap: 48px;
 }
 
 .hero {
+  position: relative;
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 16px;
-  max-width: 520px;
+  padding: 0 48px;
+  background-image: url('/exterior.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.4) 50%, rgba(5, 5, 5, 0.1) 100%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .title {
-  font-size: clamp(32px, 6vw, 52px);
-  font-weight: 800;
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
   color: var(--text);
+  margin-bottom: 24px;
 }
 
 .accent {
-  background: linear-gradient(135deg, #6c63ff 0%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
+  font-style: italic;
 }
 
 .subtitle {
-  font-size: 17px;
+  font-size: 18px;
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.roomsSection {
+  padding: 100px 48px;
+  background: var(--bg);
+}
+
+.sectionTitle {
+  font-size: 40px;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.roomsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.roomCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.roomCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent);
+}
+
+.roomImage {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.roomInfo {
+  padding: 30px;
+}
+
+.roomTitle {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.roomDesc {
   color: var(--text-muted);
-  line-height: 1.7;
-  max-width: 380px;
+  font-size: 15px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.roomFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.bookButton {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bookButton:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
 }
 
 .errorBanner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--error);
+  color: white;
+  padding: 16px 24px;
+  border-radius: var(--radius);
+  z-index: 1000;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.adminSection {
+  padding: 80px 48px;
+  background: var(--surface2);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 18px;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.adminTitle {
+  font-size: 36px;
+  color: var(--accent);
+  margin-bottom: 40px;
+}
+
+.adminCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 40px;
+  border-radius: var(--radius);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.adminDesc {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.adminWalletBox {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 16px;
   border-radius: var(--radius-sm);
-  color: #fca5a5;
+  margin-bottom: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.walletLabel {
+  font-size: 13px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.walletAddress {
+  font-family: var(--mono);
+  color: var(--text);
+  word-break: break-all;
   font-size: 14px;
+}
+
+.withdrawButton {
+  background: var(--success);
+  color: #fff;
+  border: none;
+  padding: 16px 32px;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
   width: 100%;
 }
 
-.footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 20px;
-  font-size: 13px;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border);
+.withdrawButton:hover {
+  background: #1ea34c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
 }
 
-.dot {
-  color: var(--border);
+.footer {
+  text-align: center;
+  padding: 40px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
 }
